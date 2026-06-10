@@ -41,12 +41,27 @@ const signUpSchema = z.object({
     .min(8, { message: 'Password must be at least 8 characters long.' }),
 });
 
-const formSchema = z.union([loginSchema, signUpSchema]);
-type FormSchema = z.infer<typeof formSchema>;
-
 interface AuthFormProps {
     mode: 'login' | 'signup';
 }
+
+async function getProviderUrl(provider: 'google' | 'github', redirectTo: string) {
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider,
+    options: {
+      redirectTo,
+      // Important: this tells Supabase to return the URL instead of redirecting
+      skipBrowserRedirect: true, 
+    },
+  });
+
+  if (error) {
+    console.error('Error getting provider URL:', error);
+    return null;
+  }
+  return data.url;
+}
+
 
 export function AuthForm({ mode }: AuthFormProps) {
   const { toast } = useToast();
@@ -57,22 +72,20 @@ export function AuthForm({ mode }: AuthFormProps) {
   );
   const [showForgotPassword, setShowForgotPassword] = useState(false);
 
-  const form = useForm<FormSchema>({
+  const form = useForm<z.infer<typeof loginSchema | typeof signUpSchema>>({
     resolver: zodResolver(mode === 'login' ? loginSchema : signUpSchema),
     defaultValues: { email: '', password: '' },
   });
 
-  const onSubmit = (values: FormSchema) => {
+  const onSubmit = (values: z.infer<typeof loginSchema | typeof signUpSchema>) => {
     startTransition(async () => {
-      try {
         if (mode === 'signup') {
-            const { email, password } = signUpSchema.parse(values);
-            const { error } = await supabase.auth.signUp({ email, password });
+            const { error } = await supabase.auth.signUp(values);
             if (error) {
                 toast({
                   title: 'Sign Up Failed',
                   description: error.message || 'An unexpected error occurred.',
-                  variant: 'destructive',
+                  className: 'px-3 py-2 text-sm border border-neutral-300 bg-neutral-50 text-neutral-900 rounded-lg shadow-md',
                 });
             } else {
                 toast({
@@ -83,29 +96,18 @@ export function AuthForm({ mode }: AuthFormProps) {
                 router.refresh();
             }
         } else { // login
-            const { email, password } = loginSchema.parse(values);
-            const { error } = await supabase.auth.signInWithPassword({ email, password });
+            const { error } = await supabase.auth.signInWithPassword(values);
             if (error) {
                 toast({
                   title: 'Login Failed',
                   description: error.message || 'Invalid email or password.',
-                  variant: 'destructive',
+                  className: 'px-3 py-2 text-sm border border-neutral-300 bg-neutral-50 text-neutral-900 rounded-lg shadow-md',
                 });
               } else {
                 router.push('/dashboard');
                 router.refresh();
               }
         }
-      } catch (error) {
-        // This will catch Zod parsing errors, though they are unlikely
-        // if the resolver is working correctly.
-        console.error("Form submission error:", error);
-        toast({
-            title: 'Error',
-            description: 'An unexpected error occurred during submission.',
-            variant: 'destructive',
-        });
-      }
     });
   };
 
@@ -117,7 +119,7 @@ export function AuthForm({ mode }: AuthFormProps) {
         provider,
         options: {
           redirectTo: `${window.location.origin}/auth/callback${mode === 'login' ? '?is_login=true' : ''}`,
-          skipBrowserRedirect: true,
+          skipBrowserRedirect: true, // stop auto redirect so we can handle toast first
         },
       });
   
@@ -125,25 +127,28 @@ export function AuthForm({ mode }: AuthFormProps) {
         toast({
           title: 'Authentication Failed',
           description: error.message || `Failed to sign in with ${provider}.`,
-          variant: 'destructive',
+          className: 'px-3 py-2 text-sm border border-neutral-300 bg-neutral-50 text-neutral-900 rounded-lg shadow-md',
         });
         setSocialLoginPending(null);
         return;
       }
   
       if (data?.url) {
-        window.location.href = data.url;
+        window.location.href = data.url; // now manually redirect
       }
     } catch (err) {
       toast({
         title: 'Authentication Failed',
         description: 'Unexpected error occurred.',
-        variant: 'destructive',
+        className: 'px-3 py-2 text-sm border border-neutral-300 bg-neutral-50 text-neutral-900 rounded-lg shadow-md',
       });
       setSocialLoginPending(null);
     }
   };
   
+  
+  
+
   return (
     <>
     <Card className="w-full border-0 bg-transparent shadow-none">
@@ -213,45 +218,6 @@ export function AuthForm({ mode }: AuthFormProps) {
             </form>
           </Form>
       
-      <div className="relative py-4 px-0">
-        <div className="absolute inset-0 flex items-center">
-          <span className="w-full border-t" />
-        </div>
-        <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-black px-2 text-muted-foreground">
-            Or continue with
-          </span>
-        </div>
-      </div>
-
-      <CardFooter className="flex gap-4 px-0">
-        <Button
-          variant="outline"
-          className="w-full"
-          onClick={() => handleSocialLogin('google')}
-          disabled={!!isSocialLoginPending}
-        >
-          {isSocialLoginPending === 'google' ? (
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-          ) : (
-            <GoogleIcon className="mr-2 h-5 w-5" />
-          )}
-          Google
-        </Button>
-        <Button
-          variant="outline"
-          className="w-full"
-          onClick={() => handleSocialLogin('github')}
-          disabled={!!isSocialLoginPending}
-        >
-          {isSocialLoginPending === 'github' ? (
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-          ) : (
-            <GithubIcon className="mr-2 h-5 w-5" />
-          )}
-          GitHub
-        </Button>
-      </CardFooter>
     </Card>
     <ForgotPasswordDialog open={showForgotPassword} onOpenChange={setShowForgotPassword} />
     </>

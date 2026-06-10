@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { Search, Plus, Loader2, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { fetchSavedResults, Requirement } from '@/lib/supabaseClient';
+import { fetchSavedResults, SavedResult } from '@/lib/supabaseClient';
 import { ProjectCard } from '@/components/ProjectCard';
 import { useToast } from '@/hooks/use-toast';
 import { Logo } from '@/components/logo';
@@ -46,7 +46,7 @@ export default function DashboardPage() {
   const router = useRouter();
   const { toast } = useToast();
   const [tip, setTip] = useState('');
-  const [projects, setProjects] = useState<Requirement[]>([]);
+  const [projects, setProjects] = useState<SavedResult[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [isSearchOpen, setIsSearchOpen] = useState(false);

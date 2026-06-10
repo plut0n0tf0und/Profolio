@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -101,23 +100,6 @@ const RequirementDetailSkeleton = () => (
   </div>
 );
 
-const BadgeGroup = ({ title, values }: { title: string, values: readonly string[] | null | undefined }) => {
-  // Safeguard: Default to an empty array if values are null/undefined to prevent crashes.
-  const displayValues = values ?? [];
-
-  return (
-    <div>
-      <h4 className="font-semibold mb-2">{title}</h4>
-      <div className="flex flex-wrap gap-2">
-        {displayValues.length > 0
-          ? displayValues.map(tag => <Badge key={tag} variant="secondary">{tag}</Badge>)
-          : <Badge variant="outline">N/A</Badge>
-        }
-      </div>
-    </div>
-  );
-};
-
 export default function ProjectDetailPage() {
   const router = useRouter();
   const params = useParams();
@@ -176,106 +158,140 @@ export default function ProjectDetailPage() {
     }
   };
 
-
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center justify-between border-b border-border bg-background px-4">
-        <Button variant="ghost" size="sm" onClick={() => router.push('/dashboard')} className="flex items-center gap-2">
-            <ChevronLeft className="h-5 w-5" />
-            <span className="hidden md:inline">Back to Dashboard</span>
-        </Button>
-        <h1 className="text-xl font-bold text-center flex-1 truncate">
-            UX Recommendations
-        </h1>
-        <div className="flex items-center gap-2">
-            <Link href={`/dashboard/full-portfolio?projectId=${id}`} passHref>
-              <Button variant="outline" size="sm" disabled={isLoading}>
-                <Eye className="mr-2 h-4 w-4" />
-                View Full Portfolio
-              </Button>
-            </Link>
-        </div>
-      </header>
+    <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center justify-between border-b border-border bg-background px-4">
+      <Button variant="ghost" size="sm" onClick={() => router.push('/dashboard')} className="flex items-center gap-2">
+          <ChevronLeft className="h-5 w-5" />
+          <span className="hidden md:inline">Back to Dashboard</span>
+      </Button>
+      <h1 className="text-xl font-bold text-center flex-1 truncate">
+          UX Recommendations
+      </h1>
+      <div className="flex items-center gap-2">
+          <Link href="/dashboard/full-portfolio" passHref>
+            <Button variant="outline" size="sm" disabled={isLoading}>
+              <Eye className="mr-2 h-4 w-4" />
+              View Full Portfolio
+            </Button>
+          </Link>
+      </div>
+    </header>
 
-      <main className="container mx-auto max-w-4xl p-4 md:p-8">
-        <div className="space-y-8">
-          {isLoading ? <RequirementDetailSkeleton /> : project && (
-            <>
-            <Card>
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                    <CardTitle className="text-3xl">{project.project_name}</CardTitle>
-                    <Button variant="outline" size="sm" onClick={() => router.push(`/dashboard/${id}/edit`)}>
-                        <Edit className="mr-2 h-4 w-4" />
-                        Edit
-                    </Button>
-                </div>
-                <CardDescription>
-                  {project.role} &middot; Saved on {project.created_at ? format(new Date(project.created_at), 'PPP') : 'Date not available'}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div>
-                  <h4 className="font-semibold mb-2">Problem Statement</h4>
-                  <p className="text-muted-foreground">{project.problem_statement || 'N/A'}</p>
-                </div>
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-                  <BadgeGroup title="Output Types" values={project.output_type} />
-                  <BadgeGroup title="Outcomes" values={project.outcome} />
-                  <BadgeGroup title="Device Types" values={project.device_type} />
-                   <div>
-                    <h4 className="font-semibold mb-2">Project Type</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {project.project_type ? <Badge variant="secondary" className="capitalize">{project.project_type}</Badge> : <Badge variant="outline">N/A</Badge>}
-                    </div>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold mb-2">Existing Users</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {project.existing_users !== null && typeof project.existing_users !== 'undefined' ? <Badge variant="secondary">{project.existing_users ? 'Yes' : 'No'}</Badge> : <Badge variant="outline">N/A</Badge>}
-                    </div>
-                  </div>
-                   <BadgeGroup title="Primary Goal" values={project.primary_goal} />
-                   <BadgeGroup title="Constraints" values={project.constraints} />
-                </div>
-              </CardContent>
-            </Card>
-
-            <FiveDProcess techniques={stageTechniques} projectId={id} />
-            
-            <Separator />
-            
-            <div className="flex justify-start">
-              <AlertDialog>
-                  <AlertDialogTrigger asChild>
-                      <Button variant="destructive-outline">
-                          Delete this project
-                      </Button>
-                  </AlertDialogTrigger>
-                  <AlertDialogContent>
-                      <AlertDialogHeader>
-                          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
-                          <AlertDialogDescription>
-                              This will permanently delete the project &quot;{project.project_name}&quot;. This action cannot be undone.
-                          </AlertDialogDescription>
-                      </AlertDialogHeader>
-                      <AlertDialogFooter>
-                          <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
-                          <AlertDialogAction 
-                            onClick={handleDeleteProject} 
-                            disabled={isDeleting}
-                            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-                          >
-                              {isDeleting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Delete'}
-                          </AlertDialogAction>
-                      </AlertDialogFooter>
-                  </AlertDialogContent>
-              </AlertDialog>
+    <main className="container mx-auto max-w-4xl p-4 md:p-8">
+      <div className="space-y-8">
+        {isLoading ? <RequirementDetailSkeleton /> : project && (
+          <>
+          <Card>
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                  <CardTitle className="text-3xl">{project.project_name}</CardTitle>
+                  <Button variant="outline" size="sm" onClick={() => router.push(`/dashboard/${id}/edit`)}>
+                      <Edit className="mr-2 h-4 w-4" />
+                      Edit
+                  </Button>
+              </div>
+              <CardDescription>
+                {project.role} &middot; Saved on {project.created_at ? format(new Date(project.created_at), 'PPP') : 'Date not available'}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+          <div>
+            <h4 className="font-semibold mb-2">Problem Statement</h4>
+            <p className="text-muted-foreground">{project.problem_statement || 'N/A'}</p>
+          </div>
+          
+          {/* First row of attributes */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div>
+            <h4 className="font-semibold mb-2">Output Type</h4>
+            <div className="flex flex-wrap gap-2">
+              <Badge variant="secondary">{project.output_type}</Badge>
             </div>
-            </>
-          )}
-        </div>
-      </main>
-    </div>
-  );
+          </div>
+            <div>
+              <h4 className="font-semibold mb-2">Outcomes</h4>
+              <div className="flex flex-wrap gap-2">
+                {project.outcome?.map(tag => <Badge key={tag} variant="secondary">{tag}</Badge>)}
+              </div>
+            </div>
+          <div>
+            <h4 className="font-semibold mb-2">Device Types</h4>
+            <div className="flex flex-wrap gap-2">
+              {project.device_type?.map(tag => <Badge key={tag} variant="secondary">{tag}</Badge>)}
+            </div>
+          </div>
+            <div>
+              <h4 className="font-semibold mb-2">Project Type</h4>
+              <div className="flex flex-wrap gap-2">
+                {project.project_type && <Badge variant="secondary" className="capitalize">{project.project_type}</Badge>}
+              </div>
+            </div>
+          </div>
+          
+          {/* Second row of attributes */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div>
+              <h4 className="font-semibold mb-2">Existing Users</h4>
+              <div className="flex flex-wrap gap-2">
+                {project.existing_users !== null && typeof project.existing_users !== 'undefined' && 
+                  <Badge variant="secondary">{project.existing_users ? 'Yes' : 'No'}</Badge>}
+              </div>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-2">MVP Project</h4>
+              <div className="flex flex-wrap gap-2">
+                {project.is_mvp !== null && typeof project.is_mvp !== 'undefined' && 
+                  <Badge variant="secondary">{project.is_mvp ? 'Yes' : 'No'}</Badge>}
+              </div>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-2">Has Competitors</h4>
+              <div className="flex flex-wrap gap-2">
+                {project.has_competitors !== null && typeof project.has_competitors !== 'undefined' && 
+                  <Badge variant="secondary">{project.has_competitors ? 'Yes' : 'No'}</Badge>}
+              </div>
+            </div>
+
+          </div>
+          </CardContent>
+          </Card>
+
+          <FiveDProcess techniques={stageTechniques} projectId={id} />
+          
+          <Separator />
+          
+          <div className="flex justify-start">
+            <AlertDialog>
+                <AlertDialogTrigger asChild>
+                    <Button variant="destructive-outline">
+                        Delete this project
+                    </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                    <AlertDialogHeader>
+                        <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                        <AlertDialogDescription>
+                            This will permanently delete the project &quot;{project.project_name}&quot;. This action cannot be undone.
+                        </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                        <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
+                        <AlertDialogAction 
+                          onClick={handleDeleteProject} 
+                          disabled={isDeleting}
+                          className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                        >
+                            {isDeleting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Delete'}
+                        </AlertDialogAction>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
+          </div>
+          </>
+        )}
+      </div>
+    </main>
+  </div>
+);
 }

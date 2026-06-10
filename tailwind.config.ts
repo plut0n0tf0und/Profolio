@@ -9,13 +9,17 @@ export default {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        body: ['Inter', 'sans-serif'],
+        headline: ['Inter', 'sans-serif'],
+        code: ['monospace'],
+      },
       colors: {
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
-          nested: 'hsl(var(--card-nested))',
         },
         popover: {
           DEFAULT: 'hsl(var(--popover))',

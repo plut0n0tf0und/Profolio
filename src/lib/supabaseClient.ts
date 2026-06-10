@@ -4,6 +4,56 @@ import type { PostgrestError, User } from '@supabase/supabase-js';
 import * as z from 'zod';
 import { generateUUID } from './utils';
 
+/*
+================================================================================
+REQUIRED RLS POLICIES FOR SUPABASE
+Run these in the Supabase SQL Editor to fix data access issues.
+================================================================================
+*/
+/*
+-- 1. Make sure uuid-ossp extension is enabled if not already.
+-- CREATE EXTENSION IF NOT EXISTS "uuid-ossp" WITH SCHEMA "extensions";
+
+-- 2. RLS Policies for `requirements` table (Users can manage their own records)
+ALTER TABLE public.requirements ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Users can manage their own requirements" ON public.requirements;
+CREATE POLICY "Users can manage their own requirements" ON public.requirements FOR ALL
+  TO authenticated
+  USING (auth.uid() = user_id)
+  WITH CHECK (auth.uid() = user_id);
+
+-- 3. RLS Policies for `saved_results` table (Users can manage their own records)
+ALTER TABLE public.saved_results ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Users can manage their own saved results" ON public.saved_results;
+CREATE POLICY "Users can manage their own saved results" ON public.saved_results FOR ALL
+  TO authenticated
+  USING (auth.uid() = user_id)
+  WITH CHECK (auth.uid() = user_id);
+
+-- 4. RLS Policies for `remixed_techniques` table (Users can manage their own records)
+-- This table has a Foreign Key: remixed_techniques.project_id -> saved_results.id
+ALTER TABLE public.remixed_techniques ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Users can manage their own remixed techniques" ON public.remixed_techniques;
+CREATE POLICY "Users can manage their own remixed techniques" ON public.remixed_techniques FOR ALL
+  TO authenticated
+  USING (auth.uid() = user_id)
+  WITH CHECK (auth.uid() = user_id);
+
+-- 5. Function to delete all of a user's data upon account deletion
+CREATE OR REPLACE FUNCTION delete_user_data()
+RETURNS void AS $$
+BEGIN
+  -- Delete from tables that reference auth.users, which will cascade
+  DELETE FROM requirements WHERE user_id = auth.uid();
+  DELETE FROM saved_results WHERE user_id = auth.uid();
+  DELETE FROM remixed_techniques WHERE user_id = auth.uid();
+  
+  -- Finally, delete the user from auth.users itself
+  DELETE FROM auth.users WHERE id = auth.uid();
+END;
+$$ LANGUAGE plpgsql;
+*/
+
 // Zod schema for validation, matches the 'requirements' table structure.
 const RequirementSchema = z.object({
   id: z.string().uuid(),
@@ -13,14 +63,14 @@ const RequirementSchema = z.object({
   date: z.union([z.date(), z.string()]).optional(),
   problem_statement: z.string().optional(),
   role: z.string().optional(),
-  output_type: z.array(z.string()).optional().nullable(),
-  outcome: z.array(z.string()).optional().nullable(),
-  device_type: z.array(z.string()).optional().nullable(),
-  project_type: z.string().optional().nullable(),
+  output_type: z.array(z.string()).optional(),
+  outcome: z.array(z.string()).optional(),
+  device_type: z.array(z.string()).optional(),
+  project_type: z.string().optional(),
   existing_users: z.boolean().nullable(),
-  primary_goal: z.array(z.string()).optional().nullable(),
-  constraints: z.array(z.string()).optional().nullable(),
-  deadline: z.string().optional().nullable(),
+  is_mvp: z.boolean().nullable().optional(),
+  has_competitors: z.boolean().nullable().optional(),
+  metric_type: z.string().nullable().optional(),
 });
 export type Requirement = z.infer<typeof RequirementSchema>;
 
@@ -39,10 +89,6 @@ const SavedResultSchema = z.object({
   stage_techniques: z.any().nullable(), // jsonb
   created_at: z.string().optional(), // timestamp
   existing_users: z.boolean().nullable(),
-  primary_goal: z.array(z.string()).optional().nullable(),
-  constraints: z.array(z.string()).optional().nullable(),
-  project_type: z.string().optional().nullable(),
-  deadline: z.string().optional().nullable(),
 });
 export type SavedResult = z.infer<typeof SavedResultSchema>;
 
@@ -101,30 +147,6 @@ if (!supabaseUrl || !supabaseAnonKey) {
 
 export const supabase = createBrowserClient(supabaseUrl, supabaseAnonKey);
 
-// Data Sanitization: Guarantees that nullable array fields from the DB are always arrays in the app.
-function normalizeArrayFields<T extends Requirement | SavedResult | null>(item: T): T {
-    if (!item) return item;
-
-    const arrayFields: (keyof (Requirement & SavedResult))[] = [
-        'output_type',
-        'outcome',
-        'device_type',
-        'primary_goal',
-        'constraints',
-    ];
-
-    const normalizedItem = { ...item };
-
-    for (const field of arrayFields) {
-        if (!Array.isArray(normalizedItem[field])) {
-            (normalizedItem as any)[field] = [];
-        }
-    }
-    
-    return normalizedItem;
-}
-
-
 export async function deleteUserAccount(): Promise<{ error: any | null }> {
     const { error } = await supabase.rpc('delete_user_data');
     if (error) console.error("Error deleting user account:", error);
@@ -152,11 +174,6 @@ export async function insertRequirement(
   const requirementToInsert = {
     ...requirement,
     user_id: user.id,
-    output_type: requirement.output_type ?? [],
-    outcome: requirement.outcome ?? [],
-    device_type: requirement.device_type ?? [],
-    primary_goal: requirement.primary_goal ?? [],
-    constraints: requirement.constraints ?? [],
   };
 
   const { data, error } = await supabase
@@ -166,7 +183,7 @@ export async function insertRequirement(
     .single();
   
   if (error) console.error("Error inserting requirement:", error);
-  return { data: normalizeArrayFields(data as Requirement), error };
+  return { data, error };
 }
 
 export async function updateRequirement(
@@ -175,26 +192,17 @@ export async function updateRequirement(
 ): Promise<{ data: Requirement | null; error: PostgrestError | null }> {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { data: null, error: { message: 'User not authenticated', details: '', hint: '', code: '401', name: '' } };
-  
-  const payload: Partial<Requirement> = {
-    ...updates,
-    output_type: updates.output_type ?? [],
-    outcome: updates.outcome ?? [],
-    device_type: updates.device_type ?? [],
-    primary_goal: updates.primary_goal ?? [],
-    constraints: updates.constraints ?? [],
-  };
 
   const { data, error } = await supabase
       .from('requirements')
-      .update(payload)
+      .update(updates)
       .eq('id', id)
       .eq('user_id', user.id)
       .select()
       .single();
 
   if (error) console.error("Error updating requirement:", error);
-  return { data: normalizeArrayFields(data as Requirement), error };
+  return { data, error };
 }
 
 export async function fetchRequirementsForUser(): Promise<{ data: Requirement[] | null; error: PostgrestError | null }> {
@@ -208,7 +216,7 @@ export async function fetchRequirementsForUser(): Promise<{ data: Requirement[] 
     .order('created_at', { ascending: false });
 
   if (error) console.error("Error fetching requirements for user:", error);
-  return { data: data?.map(d => normalizeArrayFields(d as Requirement)!) ?? null, error };
+  return { data, error };
 }
 
 export async function fetchRequirementById(
@@ -225,8 +233,9 @@ export async function fetchRequirementById(
     .maybeSingle();
 
   if (error) console.error("Error fetching requirement by ID:", error);
+  if (data?.date) data.date = new Date(data.date);
 
-  return { data: normalizeArrayFields(data as Requirement), error };
+  return { data, error };
 }
 
 
@@ -237,24 +246,18 @@ export async function saveOrUpdateResult(
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return { data: null, error: { message: 'User not authenticated', code: '401' } };
 
-    // **CRITICAL FIX**: Sanitize all data *before* attempting to save.
-    // This ensures nullish array fields become empty arrays, and existing arrays are preserved.
     const dataToSave: Partial<SavedResult> = {
         user_id: user.id,
         requirement_id: requirement.id,
-        project_name: requirement.project_name || null,
-        role: requirement.role || null,
-        date: (requirement.date ? new Date(requirement.date).toISOString() : null),
-        problem_statement: requirement.problem_statement || null,
-        output_type: Array.isArray(requirement.output_type) ? requirement.output_type : [],
-        outcome: Array.isArray(requirement.outcome) ? requirement.outcome : [],
-        device_type: Array.isArray(requirement.device_type) ? requirement.device_type : [],
-        stage_techniques: null, // This is intentionally null for now
-        existing_users: requirement.existing_users ?? null,
-        primary_goal: Array.isArray(requirement.primary_goal) ? requirement.primary_goal : [],
-        constraints: Array.isArray(requirement.constraints) ? requirement.constraints : [],
-        project_type: requirement.project_type || null,
-        deadline: requirement.deadline || null,
+        project_name: requirement.project_name,
+        role: requirement.role,
+        date: typeof requirement.date === 'string' ? requirement.date : requirement.date?.toISOString(),
+        problem_statement: requirement.problem_statement,
+        output_type: requirement.output_type,
+        outcome: requirement.outcome,
+        device_type: requirement.device_type,
+        stage_techniques: null, // This can be updated later
+        existing_users: requirement.existing_users,
     };
 
     const { data: existingResult, error: selectError } = await supabase
@@ -267,22 +270,23 @@ export async function saveOrUpdateResult(
     if (selectError) throw selectError;
 
     if (existingResult) {
+      // It exists, just return it. The user may update details from the edit page.
       const { data, error } = await supabase
         .from('saved_results')
-        .update(dataToSave)
+        .select('*')
         .eq('id', existingResult.id)
-        .select()
         .single();
       if (error) throw error;
-      return { data: normalizeArrayFields(data as SavedResult), error: null };
+      return { data, error: null };
     } else {
+      // It doesn't exist, create it.
       const { data, error } = await supabase
         .from('saved_results')
         .insert(dataToSave)
         .select()
         .single();
       if (error) throw error;
-      return { data: normalizeArrayFields(data as SavedResult), error: null };
+      return { data, error: null };
     }
   } catch (error: any) {
     console.error("Error in saveOrUpdateResult:", error);
@@ -306,7 +310,7 @@ export async function updateSavedResult(
     .single();
 
   if (error) console.error("Error updating saved result:", error);
-  return { data: normalizeArrayFields(data as SavedResult), error };
+  return { data, error };
 }
 
 export async function fetchSavedResults(): Promise<{ data: SavedResult[] | null; error: PostgrestError | null }> {
@@ -320,7 +324,7 @@ export async function fetchSavedResults(): Promise<{ data: SavedResult[] | null;
         .order('created_at', { ascending: false });
 
     if (error) console.error("Error fetching saved results:", error);
-    return { data: data?.map(d => normalizeArrayFields(d as SavedResult)!) ?? null, error };
+    return { data, error };
 }
 
 export async function fetchSavedResultById(
@@ -337,7 +341,7 @@ export async function fetchSavedResultById(
     .maybeSingle();
 
   if (error) console.error("Error fetching saved result by ID:", error);
-  return { data: normalizeArrayFields(data as SavedResult), error };
+  return { data, error };
 }
 
 export async function deleteSavedResult(id: string): Promise<{ error: PostgrestError | null }> {
@@ -460,11 +464,11 @@ export async function fetchRemixedTechniqueById(id: string): Promise<{ data: Rem
     return { data, error };
 }
 
-export async function fetchAllRemixedTechniquesForUser(projectId?: string | null): Promise<{ data: RemixedTechnique[] | null; error: PostgrestError | null }> {
+export async function fetchAllRemixedTechniquesForUser(): Promise<{ data: RemixedTechnique[] | null; error: PostgrestError | null }> {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return { data: null, error: { message: 'User not authenticated', details: '', hint: '', code: '401', name: '' } };
 
-    let query = supabase
+    const { data, error } = await supabase
         .from('remixed_techniques')
         .select(`
             *,
@@ -472,15 +476,8 @@ export async function fetchAllRemixedTechniquesForUser(projectId?: string | null
                 project_name
             )
         `)
-        .eq('user_id', user.id);
-
-    if (projectId) {
-        query = query.eq('project_id', projectId);
-    }
-    
-    query = query.order('created_at', { ascending: false });
-
-    const { data, error } = await query;
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false });
 
     if (error) console.error("Error fetching all remixed techniques for user:", error);
     return { data, error };
@@ -499,3 +496,5 @@ export async function fetchRemixedTechniquesByProjectId(projectId: string): Prom
     if (error) console.error("Error fetching remixed techniques by project ID:", error);
     return { data, error };
 }
+
+    

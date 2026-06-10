@@ -8,7 +8,7 @@ import { Suspense } from 'react';
 import { Logo } from '@/components/logo';
 import { SignupErrorHandler } from '@/components/signup-error-handler';
 
-export default function SignupPage() {
+function SignupPageContent() {
   return (
     <main className="flex min-h-screen w-full flex-col items-center justify-center bg-black p-4">
        <Suspense>
@@ -46,4 +46,10 @@ export default function SignupPage() {
   );
 }
 
-    
+export default function SignupPage() {
+    return (
+        <Suspense>
+            <SignupPageContent />
+        </Suspense>
+    )
+}

@@ -8,7 +8,7 @@ import { Suspense } from 'react';
 import { Logo } from '@/components/logo';
 import { LoginErrorHandler } from '@/components/login-error-handler';
 
-export default function LoginPage() {
+function LoginPageContent() {
   return (
     <main className="flex min-h-screen w-full flex-col items-center justify-center bg-black p-4">
       <Suspense>
@@ -46,4 +46,10 @@ export default function LoginPage() {
   );
 }
 
-    
+export default function LoginPage() {
+  return (
+    <Suspense>
+      <LoginPageContent />
+    </Suspense>
+  );
+}

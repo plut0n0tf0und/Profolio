@@ -1,196 +1,1057 @@
-
-{
-  "meta": {
-    "version": "1.0",
-    "generated_by": "assistant",
-    "description": "Comprehensive rule-and-technique mapping for Profolio recommendation engine. Use parser to traverse rules and score techniques based on user input.",
-    "notes": "Rules are ordered by priority. A scoring engine should evaluate each rule that matches and sum technique scores. Techniques are defined in the techniques array. Output types and device types use canonical ids used across the app."
+[
+  {
+    "technique": "User Interviews",
+    "slug": "user-interviews",
+    "existingUsers": "Yes",
+    "process5D": "Discover",
+    "heartFramework": "Happiness",
+    "metricType": "Qualitative",
+    "techniqueOutcome": "Interview transcripts, Audio/Video recordings, Affinity diagram, Key insights report (PDF/Doc)",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "5-8",
+      "designerHours": "16-24"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction", "KPI Dashboard/Analytics Report", "Content Strategy"]
   },
-  "techniques": [
-    { "id": "heuristic-evaluation", "label": "Heuristic Evaluation / Expert Review", "tags": ["fast","low-cost","expert","requires_no_users"], "estimated_weeks": 0.25, "cost_level": "low", "outputs": [] },
-    { "id": "expert-review", "label": "Expert UX Review", "tags": ["fast","low-cost","expert","requires_no_users"], "estimated_weeks": 0.5, "cost_level": "low", "outputs": [] },
-    { "id": "guerrilla-testing", "label": "Guerrilla Testing", "tags": ["fast","low-cost","moderate","requires_users_optional"], "estimated_weeks": 0.5, "cost_level": "low", "outputs": ["wireframe","interactive_prototype"] },
-    { "id": "quick-survey", "label": "Quick Survey (online)", "tags": ["fast","low-cost","quantitative","requires_users"], "estimated_weeks": 0.5, "cost_level": "low", "outputs": ["insight_report"] },
-    { "id": "recruit-survey-research", "label": "Recruit & Survey Target Users", "tags": ["moderate","requires_users","quantitative"], "estimated_weeks": 1, "cost_level": "medium", "outputs": ["insight_report"] },
-    { "id": "user-interviews", "label": "User Interviews (moderated)", "tags": ["moderate","qualitative","requires_users"], "estimated_weeks": 1, "cost_level": "medium", "outputs": ["persona_profile","journey_map"] },
-    { "id": "field-research", "label": "Field / Contextual Research", "tags": ["slow","qualitative","requires_users"], "estimated_weeks": 4, "cost_level": "high", "outputs": ["insight_report","journey_map"] },
-    { "id": "card-sorting", "label": "Card Sorting", "tags": ["moderate","ia","requires_users_optional"], "estimated_weeks": 1, "cost_level": "low", "outputs": ["information_architecture"] },
-    { "id": "tree-testing", "label": "Tree Testing", "tags": ["moderate","ia","requires_users"], "estimated_weeks": 1, "cost_level": "medium", "outputs": ["information_architecture"] },
-    { "id": "diary-study", "label": "Diary / Longitudinal Study", "tags": ["slow","qualitative","requires_users"], "estimated_weeks": 8, "cost_level": "high", "outputs": ["insight_report"] },
-    { "id": "competitive-analysis", "label": "Competitive / Market Analysis", "tags": ["fast","strategy","requires_no_users"], "estimated_weeks": 1, "cost_level": "low", "outputs": ["insight_report"] },
-    { "id": "analytics-review", "label": "Analytics Review & KPI Audit", "tags": ["fast","quantitative","requires_no_users"], "estimated_weeks": 0.5, "cost_level": "low", "outputs": ["kpi_dashboard_analytics_report"] },
-    { "id": "a-b-testing", "label": "A/B Testing", "tags": ["moderate","quantitative","requires_users"], "estimated_weeks": 4, "cost_level": "medium", "outputs": ["kpi_dashboard_analytics_report"] },
-    { "id": "journey-mapping", "label": "Journey Mapping", "tags": ["moderate","strategic","requires_users_optional"], "estimated_weeks": 1, "cost_level": "medium", "outputs": ["journey_map"] },
-    { "id": "persona-creation", "label": "Persona Creation", "tags": ["moderate","strategic","requires_users_optional"], "estimated_weeks": 1, "cost_level": "medium", "outputs": ["persona_profile"] },
-    { "id": "lofi-wireframes", "label": "Lo-fi Wireframes", "tags": ["fast","design","low-cost"], "estimated_weeks": 0.5, "cost_level": "low", "outputs": ["wireframe"] },
-    { "id": "rapid-prototyping", "label": "Rapid Prototyping (clickable)", "tags": ["fast","design","requires_no_users_optional"], "estimated_weeks": 1, "cost_level": "medium", "outputs": ["interactive_prototype"] },
-    { "id": "interactive-prototype-testing", "label": "Prototype Usability Testing", "tags": ["moderate","requires_users"], "estimated_weeks": 1.5, "cost_level": "medium", "outputs": ["interactive_prototype"] },
-    { "id": "hi-fi-prototype", "label": "Hi-fi Prototype / Visual Design", "tags": ["slow","design","high-cost"], "estimated_weeks": 3, "cost_level": "high", "outputs": ["ui_design","visual_design"] },
-    { "id": "design-system", "label": "Design System / Component Library", "tags": ["slow","design-heavy","requires_collaboration"], "estimated_weeks": 12, "cost_level": "high", "outputs": ["design_system"] },
-    { "id": "content-strategy", "label": "Content Strategy & Audit", "tags": ["moderate","content"], "estimated_weeks": 2, "cost_level": "medium", "outputs": ["content_strategy"] },
-    { "id": "storyboards", "label": "Storyboards", "tags": ["fast","creative"], "estimated_weeks": 0.5, "cost_level": "low", "outputs": ["storyboards"] },
-    { "id": "presentation_pack", "label": "Presentation / Stakeholder Deck", "tags": ["fast","communication"], "estimated_weeks": 0.5, "cost_level": "low", "outputs": ["presentation"] },
-    { "id": "video_case", "label": "Explainer / Demo Video", "tags": ["slow","communication"], "estimated_weeks": 2, "cost_level": "medium", "outputs": ["video"] },
-    { "id": "accessibility-audit", "label": "Accessibility Audit", "tags": ["moderate","compliance"], "estimated_weeks": 1, "cost_level": "medium", "outputs": ["accessibility_audio"] },
-    { "id": "service-blueprint", "label": "Service Blueprint", "tags": ["slow","strategic"], "estimated_weeks": 2, "cost_level": "medium", "outputs": ["service_blueprint"] },
-    { "id": "kpi-dashboard", "label": "KPI Dashboard / Analytics Report", "tags": ["moderate","analytics"], "estimated_weeks": 1, "cost_level": "medium", "outputs": ["kpi_dashboard_analytics_report"] },
-    { "id": "chatbot-voice-design", "label": "Chatbot / Voice Interface Design", "tags": ["moderate","specialized"], "estimated_weeks": 4, "cost_level": "high", "outputs": ["chatbot_voice_interface","voice_interaction"] }
-  ],
-  "rules": [
-    {
-      "id": "new_with_users_tight_1-2w",
-      "description": "New project with existing users + tight deadline 1-2 weeks",
-      "priority": 100,
-      "conditions": { "project_type": "new", "existing_users": true, "constraints": ["tight_deadline"], "deadline_weeks_max": 2 },
-      "recommendations": [
-        { "technique_id": "quick-survey", "score": 95, "reason": "Fast quantitative insight from existing users." },
-        { "technique_id": "guerrilla-testing", "score": 90, "reason": "Fast usability signal on early concepts from available users." },
-        { "technique_id": "rapid-prototyping", "score": 85, "reason": "Build quick clickable flows to validate with users." },
-        { "technique_id": "lofi-wireframes", "score": 70, "reason": "Quick deliverable for internal alignment before user testing." }
-      ]
+  {
+    "technique": "Surveys & Questionnaires",
+    "slug": "surveys-questionnaires",
+    "existingUsers": "Yes",
+    "process5D": "Discover",
+    "heartFramework": "Happiness",
+    "metricType": "Quantitative",
+    "techniqueOutcome": "Dataset (CSV/XLSX), Survey report with charts (PDF/PPT), Key findings summary",
+    "mvpFeasibility": {
+      "possible": "No",
+      "participants": "50-100",
+      "designerHours": "8-16"
     },
-    {
-      "id": "new_with_no_users_tight_1-2w",
-      "description": "New project without users + tight deadline",
-      "priority": 95,
-      "conditions": { "project_type": "new", "existing_users": false, "constraints": ["tight_deadline"], "deadline_weeks_max": 2 },
-      "recommendations": [
-        { "technique_id": "competitive-analysis", "score": 95, "reason": "Provides fast market context without needing users." },
-        { "technique_id": "heuristic-evaluation", "score": 85, "reason": "Identify quick UX wins based on expert knowledge." },
-        { "technique_id": "lofi-wireframes", "score": 70, "reason": "A fast artifact to demonstrate core ideas internally." }
-      ]
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction", "KPI Dashboard/Analytics Report", "Content Strategy"]
+  },
+  {
+    "technique": "Usability Testing (Lab)",
+    "slug": "usability-testing-lab",
+    "existingUsers": "Yes",
+    "process5D": "Develop",
+    "heartFramework": "Task Success",
+    "metricType": "Qualitative",
+    "techniqueOutcome": "Test report (PDF), Video clips of sessions, Findings & recommendations spreadsheet, Severity ratings",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "5-8",
+      "designerHours": "20-30"
     },
-    {
-      "id": "new_with_users_medium_3-4w",
-      "description": "New project with users + 3-4 weeks",
-      "priority": 90,
-      "conditions": { "project_type": "new", "existing_users": true, "constraints_excludes": ["tight_deadline"] , "deadline_weeks_min": 3, "deadline_weeks_max": 4 },
-      "recommendations": [
-        { "technique_id": "user-interviews", "score": 95, "reason": "Deeply understand the problem space by talking to users." },
-        { "technique_id": "recruit-survey-research", "score": 90, "reason": "Gather quantitative data to validate assumptions with a wider user base." },
-        { "technique_id": "journey-mapping", "score": 85, "reason": "Map out the user's experience to find pain points." },
-        { "technique_id": "rapid-prototyping", "score": 80, "reason": "Create interactive models to test with users." }
-      ]
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction"]
+  },
+  {
+    "technique": "Remote Usability Testing",
+    "slug": "remote-usability-testing",
+    "existingUsers": "Yes",
+    "process5D": "Develop",
+    "heartFramework": "Task Success",
+    "metricType": "Qualitative",
+    "techniqueOutcome": "Online test report, Video recordings (MP4), Timestamped annotations, Highlight reels",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "5-8",
+      "designerHours": "16-24"
     },
-    {
-      "id": "new_with_no_users_medium_3-4w",
-      "description": "New project without users + 3-4 weeks",
-      "priority": 88,
-      "conditions": { "project_type": "new", "existing_users": false, "constraints_excludes": ["tight_deadline"] , "deadline_weeks_min": 3, "deadline_weeks_max": 4 },
-      "recommendations": [
-        { "technique_id": "competitive-analysis", "score": 90, "reason": "Essential for understanding the market landscape for a new product." },
-        { "technique_id": "quick-survey", "score": 80, "reason": "Recruit target users online for quick, high-level feedback." },
-        { "technique_id": "card-sorting", "score": 70, "reason": "Define the information architecture with help from potential users." }
-      ]
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction"]
+  },
+  {
+    "technique": "A/B Testing",
+    "slug": "ab-testing",
+    "existingUsers": "Yes",
+    "process5D": "Deliver",
+    "heartFramework": "Engagement",
+    "metricType": "Quantitative",
+    "techniqueOutcome": "Experiment results dashboard, Statistical significance report (PDF), Recommendation memo",
+    "mvpFeasibility": {
+      "possible": "No",
+      "participants": "1000+",
+      "designerHours": "40+"
     },
-    {
-      "id": "old_with_users_any",
-      "description": "Existing project with users (any deadline)",
-      "priority": 92,
-      "conditions": { "project_type": "old", "existing_users": true },
-      "recommendations": [
-        { "technique_id": "analytics-review", "score": 95, "reason": "Use existing data to find where users are struggling." },
-        { "technique_id": "user-interviews", "score": 90, "reason": "Talk to current users to understand the 'why' behind the data." },
-        { "technique_id": "a-b-testing", "score": 85, "reason": "Quantitatively test design changes with live traffic." },
-        { "technique_id": "journey-mapping", "score": 80, "reason": "Map the current user journey to identify areas for improvement." }
-      ]
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "KPI Dashboard/Analytics Report"]
+  },
+  {
+    "technique": "Card Sorting",
+    "slug": "card-sorting",
+    "existingUsers": "Yes",
+    "process5D": "Define",
+    "heartFramework": "Task Success",
+    "metricType": "Quantitative",
+    "techniqueOutcome": "Dendrogram cluster analysis, Suggested sitemap (PDF/XML), Participation matrix spreadsheet",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "15-20",
+      "designerHours": "12-18"
     },
-    {
-      "id": "old_with_no_users",
-      "description": "Existing project without users",
-      "priority": 86,
-      "conditions": { "project_type": "old", "existing_users": false },
-      "recommendations": [
-        { "technique_id": "heuristic-evaluation", "score": 90, "reason": "A fast and effective way to find usability issues without users." },
-        { "technique_id": "expert-review", "score": 85, "reason": "Get an external expert's perspective on your product." },
-        { "technique_id": "service-blueprint", "score": 70, "reason": "Map out the entire service to find backend and frontend opportunities." }
-      ]
+    "outputTypeCompatibility": ["Web Responsive App", "Desktop Native App", "UI Design", "Design System", "Content Strategy"]
+  },
+  {
+    "technique": "Tree Testing",
+    "slug": "tree-testing",
+    "existingUsers": "Yes",
+    "process5D": "Define",
+    "heartFramework": "Task Success",
+    "metricType": "Quantitative",
+    "techniqueOutcome": "Success/failure rates report, Path analysis diagrams, Directness vs. success charts (PDF)",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "20-30",
+      "designerHours": "10-15"
     },
-    {
-      "id": "limited_budget_override",
-      "description": "If limited budget, boost low-cost techniques and demote high-cost ones",
-      "priority": 80,
-      "conditions": { "constraints": ["limited_budget"] },
-      "adjustments": { "tag_boost": ["low-cost"], "tag_penalty": ["high-cost","design-heavy"] }
+    "outputTypeCompatibility": ["Web Responsive App", "Desktop Native App", "UI Design", "Design System", "Content Strategy"]
+  },
+  {
+    "technique": "Contextual Inquiry",
+    "slug": "contextual-inquiry",
+    "existingUsers": "Yes",
+    "process5D": "Discover",
+    "heartFramework": "Task Success",
+    "metricType": "Qualitative",
+    "techniqueOutcome": "Field notes, Models (flow, cultural, physical), Audio recordings, Key workflow insights (Doc)",
+    "mvpFeasibility": {
+      "possible": "No",
+      "participants": "N/A",
+      "designerHours": "N/A"
     },
-    {
-      "id": "tight_deadline_override_1-2w",
-      "description": "If tight deadline <= 2 weeks, only allow fast or low-cost methods",
-      "priority": 100,
-      "conditions": { "constraints": ["tight_deadline"], "deadline_weeks_max": 2 },
-      "adjustments": { "allowed_tags": ["fast","low-cost","expert","requires_no_users","requires_users_optional"] }
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction"]
+  },
+  {
+    "technique": "Ethnographic Study",
+    "slug": "ethnographic-study",
+    "existingUsers": "Yes",
+    "process5D": "Discover",
+    "heartFramework": "Engagement",
+    "metricType": "Qualitative",
+    "techniqueOutcome": "Rich field notes, Cultural models, Photo journal, Documentary video, Thematic analysis report",
+    "mvpFeasibility": {
+      "possible": "No",
+      "participants": "N/A",
+      "designerHours": "N/A"
     },
-    {
-      "id": "deadline_medium_3-4w",
-      "description": "If deadline 3-4 weeks, prefer mixed fast+moderate techniques",
-      "priority": 75,
-      "conditions": { "deadline_weeks_min": 3, "deadline_weeks_max": 4 },
-      "adjustments": { "tag_boost": ["moderate"] }
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction"]
+  },
+  {
+    "technique": "Diary Studies",
+    "slug": "diary-studies",
+    "existingUsers": "Yes",
+    "process5D": "Discover",
+    "heartFramework": "Engagement",
+    "metricType": "Qualitative",
+    "techniqueOutcome": "Date-stamped participant entries (text/photo), Thematic report (PDF), Journey timeline visualization",
+    "mvpFeasibility": {
+      "possible": "No",
+      "participants": "N/A",
+      "designerHours": "N/A"
     },
-    {
-      "id": "output_anchor_mobile_app",
-      "description": "If user requests Mobile App, boost mobile-affine techniques",
-      "priority": 95,
-      "conditions": { "output_type_includes": ["mobile-app"] },
-      "adjustments": { "output_affinity": ["mobile"] }
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction"]
+  },
+  {
+    "technique": "Focus Groups",
+    "slug": "focus-groups",
+    "existingUsers": "Yes",
+    "process5D": "Discover",
+    "heartFramework": "Happiness",
+    "metricType": "Qualitative",
+    "techniqueOutcome": "Group discussion transcript, Moderator's report (PDF), Video recording, List of key opinions",
+    "mvpFeasibility": {
+      "possible": "No",
+      "participants": "6-10",
+      "designerHours": "20-30"
     },
-    {
-      "id": "output_anchor_design_system",
-      "description": "If user requests Design System, boost design-system related techniques",
-      "priority": 98,
-      "conditions": { "output_type_includes": ["design-system"] },
-      "recommendations": [
-        { "technique_id": "design-system", "score": 100, "reason": "This is the direct output you requested." },
-        { "technique_id": "hi-fi-prototype", "score": 80, "reason": "High-fidelity designs are necessary to define system components." },
-        { "technique_id": "content-strategy", "score": 70, "reason": "Ensures the components work with real-world content." }
-      ]
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction", "KPI Dashboard/Analytics Report", "Content Strategy"]
+  },
+  {
+    "technique": "Stakeholder Interviews",
+    "slug": "stakeholder-interviews",
+    "existingUsers": "No",
+    "process5D": "Discover",
+    "heartFramework": "Adoption",
+    "metricType": "Qualitative",
+    "techniqueOutcome": "Interview notes, Business requirements list, Project goals document, Risk log",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "3-5",
+      "designerHours": "8-12"
     },
-    {
-      "id": "output_anchor_kpi_dashboard",
-      "description": "If user requests KPI Dashboard / Analytics Report",
-      "priority": 96,
-      "conditions": { "output_type_includes": ["kpi-dashboard-analytics-report"] },
-      "recommendations": [
-        { "technique_id": "analytics-review", "score": 100, "reason": "This is the primary method for gathering data for a KPI report." },
-        { "technique_id": "a-b-testing", "score": 85, "reason": "Provides concrete metrics to populate your dashboard." },
-        { "technique_id": "kpi-dashboard", "score": 80, "reason": "This is the direct output you requested." }
-      ]
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction", "KPI Dashboard/Analytics Report", "Content Strategy"]
+  },
+  {
+    "technique": "Personas",
+    "slug": "personas",
+    "existingUsers": "No",
+    "process5D": "Define",
+    "heartFramework": "Adoption",
+    "metricType": "Insight",
+    "techniqueOutcome": "Persona document (PDF/PPT), Poster visualization, User story map",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "12-16"
     },
-    {
-      "id": "output_anchor_ui_design_or_visual",
-      "description": "If user requests UI Design or Visual Design",
-      "priority": 96,
-      "conditions": { "output_type_includes": ["ui-design","visual-design"] },
-      "recommendations": [
-        { "technique_id": "hi-fi-prototype", "score": 95, "reason": "The best way to represent final UI and Visual Design." },
-        { "technique_id": "rapid-prototyping", "score": 80, "reason": "Iterate on UI concepts quickly before committing to high-fidelity." }
-      ]
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction", "KPI Dashboard/Analytics Report", "Content Strategy"]
+  },
+  {
+    "technique": "Empathy Mapping",
+    "slug": "empathy-mapping",
+    "existingUsers": "No",
+    "process5D": "Define",
+    "heartFramework": "Happiness",
+    "metricType": "Insight",
+    "techniqueOutcome": "Completed empathy map canvas (PDF/JPG), Key insights summary, Needs & pains list",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "4-8"
     },
-    {
-      "id": "device_mobile_specific",
-      "description": "If device_type includes mobile, prefer mobile testing/prototyping",
-      "priority": 70,
-      "conditions": { "device_type_includes": ["mobile"] },
-      "adjustments": { "boost_for_output_tags": ["mobile"] }
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction", "KPI Dashboard/Analytics Report", "Content Strategy"]
+  },
+  {
+    "technique": "Journey Mapping",
+    "slug": "journey-mapping",
+    "existingUsers": "No",
+    "process5D": "Define",
+    "heartFramework": "Task Success",
+    "metricType": "Insight",
+    "techniqueOutcome": "Journey map visualization (PDF/Miro), Pain point analysis, Opportunity report",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "8-16"
     },
-    {
-      "id": "fallback_standard_set",
-      "description": "Default baseline recommendations when no specific rule applies",
-      "priority": 10,
-      "conditions": {},
-      "recommendations": [
-        { "technique_id": "lofi-wireframes", "score": 80, "reason": "A good starting point for any project to align on layout." },
-        { "technique_id": "user-interviews", "score": 75, "reason": "Fundamental for understanding user needs. Requires recruiting target users if none exist." },
-        { "technique_id": "heuristic-evaluation", "score": 70, "reason": "A fast, low-cost way to find basic usability issues." }
-      ]
-    }
-  ],
-  "helpers": {
-    "notes": "Rules are intentionally compact: engine should match all rules whose conditions are satisfied and then apply recommendations plus adjustments. Implement simple scoring aggregation: start 0 for each technique, add rule scores, apply tag boosts/penalties, then sort by final score and return top N (e.g., 5).",
-    "deadline_parsing_examples": [
-      { "input": "1-2 weeks", "normalized_weeks_min": 1, "normalized_weeks_max": 2 },
-      { "input": "3-4 weeks", "normalized_weeks_min": 3, "normalized_weeks_max": 4 },
-      { "input": "2months", "normalized_weeks_min": 8, "normalized_weeks_max": 9 }
-    ]
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction", "KPI Dashboard/Analytics Report", "Content Strategy"]
+  },
+  {
+    "technique": "Service Blueprinting",
+    "slug": "service-blueprinting",
+    "existingUsers": "No",
+    "process5D": "Define",
+    "heartFramework": "Task Success",
+    "metricType": "Insight",
+    "techniqueOutcome": "Service blueprint diagram (PDF/Lucidchart), Gap analysis, Frontstage/backstage process flow",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "12-20"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction", "KPI Dashboard/Analytics Report", "Content Strategy"]
+  },
+  {
+    "technique": "Task Analysis",
+    "slug": "task-analysis",
+    "existingUsers": "No",
+    "process5D": "Define",
+    "heartFramework": "Task Success",
+    "metricType": "Insight",
+    "techniqueOutcome": "Hierarchical task analysis diagram, Step-by-step task flows, Decomposition spreadsheet",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "8-12"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction", "KPI Dashboard/Analytics Report", "Content Strategy"]
+  },
+  {
+    "technique": "Cognitive Walkthrough",
+    "slug": "cognitive-walkthrough",
+    "existingUsers": "No",
+    "process5D": "Design",
+    "heartFramework": "Task Success",
+    "metricType": "Insight",
+    "techniqueOutcome": "Usability problem list, Success/failure analysis per step, Severity ratings, Recommendation report",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "6-10"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction"]
+  },
+  {
+    "technique": "Heuristic Evaluation",
+    "slug": "heuristic-evaluation",
+    "existingUsers": "No",
+    "process5D": "Design",
+    "heartFramework": "Task Success",
+    "metricType": "Insight",
+    "techniqueOutcome": "List of heuristic violations, Severity ratings spreadsheet, Annotated screenshots, Recommendations",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "8-12"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction"]
+  },
+  {
+    "technique": "Competitive Benchmarking / Analysis",
+    "slug": "competitive-benchmarking-analysis",
+    "existingUsers": "No",
+    "process5D": "Discover",
+    "heartFramework": "Adoption",
+    "metricType": "Insight",
+    "techniqueOutcome": "Competitive analysis report (PDF), Feature comparison matrix, SWOT analysis, UX scorecard",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "16-24"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction", "KPI Dashboard/Analytics Report", "Content Strategy"]
+  },
+  {
+    "technique": "Content Audit",
+    "slug": "content-audit",
+    "existingUsers": "No",
+    "process5D": "Discover",
+    "heartFramework": "Engagement",
+    "metricType": "Insight",
+    "techniqueOutcome": "Content inventory spreadsheet, Gap analysis, Content strategy recommendations (PDF)",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "12-20"
+    },
+    "outputTypeCompatibility": ["Web Responsive App", "Desktop Native App", "Content Strategy"]
+  },
+  {
+    "technique": "Information Architecture (IA) Review",
+    "slug": "information-architecture-ia-review",
+    "existingUsers": "No",
+    "process5D": "Design",
+    "heartFramework": "Task Success",
+    "metricType": "Insight",
+    "techniqueOutcome": "IA evaluation report, Sitemap feedback, Navigation flow suggestions, Findability score",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "8-16"
+    },
+    "outputTypeCompatibility": ["Web Responsive App", "Desktop Native App", "UI Design", "Design System", "Content Strategy"]
+  },
+  {
+    "technique": "Wireframing (low-fidelity)",
+    "slug": "wireframing-low-fidelity",
+    "existingUsers": "No",
+    "process5D": "Design",
+    "heartFramework": "Task Success",
+    "metricType": "Insight",
+    "techniqueOutcome": "Wireframe sketches (PDF/JPG), Layout concepts, Basic interaction notes",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "4-12"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Design System"]
+  },
+  {
+    "technique": "Paper Prototyping",
+    "slug": "paper-prototyping",
+    "existingUsers": "No",
+    "process5D": "Design",
+    "heartFramework": "Task Success",
+    "metricType": "Insight",
+    "techniqueOutcome": "Photographs of paper prototypes, User interaction notes, Design iteration log",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "8-16"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Design System"]
+  },
+  {
+    "technique": "Interactive Prototyping",
+    "slug": "interactive-prototyping",
+    "existingUsers": "No",
+    "process5D": "Design",
+    "heartFramework": "Task Success",
+    "metricType": "Insight",
+    "techniqueOutcome": "Clickable prototype (Figma/Adobe XD link), User flow documentation, Feedback collection",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "12-24"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction"]
+  },
+  {
+    "technique": "High-fidelity Mockups",
+    "slug": "high-fidelity-mockups",
+    "existingUsers": "No",
+    "process5D": "Design",
+    "heartFramework": "Adoption",
+    "metricType": "Insight",
+    "techniqueOutcome": "Pixel-perfect mockups (PNG/Sketch), Design specification document, Style guide",
+    "mvpFeasibility": {
+      "possible": "No",
+      "participants": "N/A",
+      "designerHours": "16-32"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System"]
+  },
+  {
+    "technique": "Design Sprint",
+    "slug": "design-sprint",
+    "existingUsers": "No",
+    "process5D": "Define",
+    "heartFramework": "Task Success",
+    "metricType": "Insight",
+    "techniqueOutcome": "Sprint report (PDF), Tested prototype, Validation insights, Next steps roadmap",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "5-7",
+      "designerHours": "40+"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction", "KPI Dashboard/Analytics Report", "Content Strategy"]
+  },
+  {
+    "technique": "Co-design Workshop",
+    "slug": "co-design-workshop",
+    "existingUsers": "Yes",
+    "process5D": "Design",
+    "heartFramework": "Happiness",
+    "metricType": "Qualitative",
+    "techniqueOutcome": "Workshop artifacts (PDF/Miro), Design concepts, Participant feedback, Priority matrix",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "5-8",
+      "designerHours": "16-24"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction"]
+  },
+  {
+    "technique": "Participatory Design",
+    "slug": "participatory-design",
+    "existingUsers": "Yes",
+    "process5D": "Design",
+    "heartFramework": "Happiness",
+    "metricType": "Qualitative",
+    "techniqueOutcome": "Co-created design prototypes, Design documentation, Participant-generated ideas",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "5-8",
+      "designerHours": "20-30"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction"]
+  },
+  {
+    "technique": "First Click Testing",
+    "slug": "first-click-testing",
+    "existingUsers": "Yes",
+    "process5D": "Develop",
+    "heartFramework": "Task Success",
+    "metricType": "Quantitative",
+    "techniqueOutcome": "First-click heatmaps, Success rate percentages, Task analysis report (PDF)",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "15-25",
+      "designerHours": "10-15"
+    },
+    "outputTypeCompatibility": ["Web Responsive App", "Desktop Native App", "UI Design", "Design System"]
+  },
+  {
+    "technique": "Clickstream Analysis",
+    "slug": "clickstream-analysis",
+    "existingUsers": "Yes",
+    "process5D": "Deliver",
+    "heartFramework": "Engagement",
+    "metricType": "Quantitative",
+    "techniqueOutcome": "User flow diagrams, Drop-off point analysis, Conversion funnel report (PDF)",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "8-16"
+    },
+    "outputTypeCompatibility": ["Web Responsive App", "Desktop Native App", "KPI Dashboard/Analytics Report"]
+  },
+  {
+    "technique": "Heatmaps",
+    "slug": "heatmaps",
+    "existingUsers": "Yes",
+    "process5D": "Deliver",
+    "heartFramework": "Engagement",
+    "metricType": "Quantitative",
+    "techniqueOutcome": "Scroll/click/attention heatmaps (PNG), Interaction analysis report, Design recommendations",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "8-12"
+    },
+    "outputTypeCompatibility": ["Web Responsive App", "Desktop Native App", "KPI Dashboard/Analytics Report"]
+  },
+  {
+    "technique": "Session Replay",
+    "slug": "session-replay",
+    "existingUsers": "Yes",
+    "process5D": "Deliver",
+    "heartFramework": "Engagement",
+    "metricType": "Qualitative",
+    "techniqueOutcome": "Recorded user sessions (video), Rage-click analysis, User frustration analysis",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "12-20"
+    },
+    "outputTypeCompatibility": ["Web Responsive App", "Desktop Native App", "KPI Dashboard/Analytics Report"]
+  },
+  {
+    "technique": "Analytics / KPI Tracking",
+    "slug": "analytics-kpi-tracking",
+    "existingUsers": "Yes",
+    "process5D": "Deliver",
+    "heartFramework": "Engagement",
+    "metricType": "Quantitative",
+    "techniqueOutcome": "Analytics dashboard, KPI performance report (PDF), Data-driven insights",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "8-16"
+    },
+    "outputTypeCompatibility": ["Web Responsive App", "Desktop Native App", "Mobile Native App", "KPI Dashboard/Analytics Report"]
+  },
+  {
+    "technique": "Usability Benchmarking",
+    "slug": "usability-benchmarking",
+    "existingUsers": "Yes",
+    "process5D": "Deliver",
+    "heartFramework": "Task Success",
+    "metricType": "Quantitative",
+    "techniqueOutcome": "Benchmark scores report, Historical performance trends, Competitive comparison",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "12-20"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction", "KPI Dashboard/Analytics Report"]
+  },
+  {
+    "technique": "Accessibility Testing",
+    "slug": "accessibility-testing",
+    "existingUsers": "Yes",
+    "process5D": "Develop",
+    "heartFramework": "Task Success",
+    "metricType": "Qualitative",
+    "techniqueOutcome": "Accessibility report (PDF), WCAG compliance checklist, Screen reader testing notes",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "5-8",
+      "designerHours": "16-24"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction"]
+  },
+  {
+    "technique": "Accessibility Audit (WCAG)",
+    "slug": "accessibility-audit-wcag",
+    "existingUsers": "No",
+    "process5D": "Develop",
+    "heartFramework": "Task Success",
+    "metricType": "Insight",
+    "techniqueOutcome": "Detailed WCAG audit report, Compliance level assessment, Remediation recommendations",
+    "mvpFeasibility": {
+      "possible": "No",
+      "participants": "N/A",
+      "designerHours": "16-32"
+    },
+    "outputTypeCompatibility": ["Web Responsive App", "Desktop Native App", "UI Design", "Design System"]
+  },
+  {
+    "technique": "Inclusive Design Review",
+    "slug": "inclusive-design-review",
+    "existingUsers": "No",
+    "process5D": "Design",
+    "heartFramework": "Adoption",
+    "metricType": "Insight",
+    "techniqueOutcome": "Inclusivity assessment report, Persona spectrum analysis, Design exclusion audit",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "12-20"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction"]
+  },
+  {
+    "technique": "Remote Card Sorting",
+    "slug": "remote-card-sorting",
+    "existingUsers": "Yes",
+    "process5D": "Define",
+    "heartFramework": "Task Success",
+    "metricType": "Quantitative",
+    "techniqueOutcome": "Digital cluster analysis, Remote participation results, Suggested IA structure",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "15-25",
+      "designerHours": "10-16"
+    },
+    "outputTypeCompatibility": ["Web Responsive App", "Desktop Native App", "UI Design", "Design System", "Content Strategy"]
+  },
+  {
+    "technique": "Tree Reconstruction",
+    "slug": "tree-reconstruction",
+    "existingUsers": "Yes",
+    "process5D": "Define",
+    "heartFramework": "Task Success",
+    "metricType": "Insight",
+    "techniqueOutcome": "Proposed sitemap restructuring, Findability improvement plan, Navigation flow optimization",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "12-20"
+    },
+    "outputTypeCompatibility": ["Web Responsive App", "Desktop Native App", "UI Design", "Design System", "Content Strategy"]
+  },
+  {
+    "technique": "Content Strategy Workshops",
+    "slug": "content-strategy-workshops",
+    "existingUsers": "No",
+    "process5D": "Define",
+    "heartFramework": "Engagement",
+    "metricType": "Insight",
+    "techniqueOutcome": "Content strategy framework, Governance model, Voice and tone guide, Content matrix",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "3-5",
+      "designerHours": "16-24"
+    },
+    "outputTypeCompatibility": ["Web Responsive App", "Desktop Native App", "Content Strategy"]
+  },
+  {
+    "technique": "Information Architecture Card Sort",
+    "slug": "information-architecture-card-sort",
+    "existingUsers": "Yes",
+    "process5D": "Define",
+    "heartFramework": "Task Success",
+    "metricType": "Quantitative",
+    "techniqueOutcome": "Card sort results analysis, Category validation, Participation statistics",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "15-25",
+      "designerHours": "12-18"
+    },
+    "outputTypeCompatibility": ["Web Responsive App", "Desktop Native App", "UI Design", "Design System", "Content Strategy"]
+  },
+  {
+    "technique": "Prototype Walkthroughs",
+    "slug": "prototype-walkthroughs",
+    "existingUsers": "No",
+    "process5D": "Design",
+    "heartFramework": "Task Success",
+    "metricType": "Qualitative",
+    "techniqueOutcome": "Stakeholder feedback collection, Design iteration notes, Annotated prototype comments",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "3-5",
+      "designerHours": "8-12"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction"]
+  },
+  {
+    "technique": "Technical Feasibility Review",
+    "slug": "technical-feasibility-review",
+    "existingUsers": "No",
+    "process5D": "Define",
+    "heartFramework": "Adoption",
+    "metricType": "Insight",
+    "techniqueOutcome": "Feasibility assessment report, Technical constraints document, Implementation recommendations",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "8-16"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction"]
+  },
+  {
+    "technique": "Requirements Gathering",
+    "slug": "requirements-gathering",
+    "existingUsers": "No",
+    "process5D": "Discover",
+    "heartFramework": "Adoption",
+    "metricType": "Qualitative",
+    "techniqueOutcome": "Requirements documentation, User stories, Acceptance criteria, Feature priority list",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "3-5",
+      "designerHours": "12-20"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction", "KPI Dashboard/Analytics Report", "Content Strategy"]
+  },
+  {
+    "technique": "Field Studies",
+    "slug": "field-studies",
+    "existingUsers": "Yes",
+    "process5D": "Discover",
+    "heartFramework": "Engagement",
+    "metricType": "Qualitative",
+    "techniqueOutcome": "Field research report, Contextual photos/videos, Environmental analysis, Workflow diagrams",
+    "mvpFeasibility": {
+      "possible": "No",
+      "participants": "N/A",
+      "designerHours": "N/A"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction"]
+  },
+  {
+    "technique": "Context Mapping",
+    "slug": "context-mapping",
+    "existingUsers": "Yes",
+    "process5D": "Discover",
+    "heartFramework": "Task Success",
+    "metricType": "Insight",
+    "techniqueOutcome": "Context map visualization, Stakeholder relationship diagram, Influence mapping",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "12-20"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction"]
+  },
+  {
+    "technique": "Semantic Differential Scales",
+    "slug": "semantic-differential-scales",
+    "existingUsers": "Yes",
+    "process5D": "Deliver",
+    "heartFramework": "Happiness",
+    "metricType": "Quantitative",
+    "techniqueOutcome": "Semantic profile charts, Perception analysis report, Brand attribute measurements",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "30-50",
+      "designerHours": "8-12"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction", "KPI Dashboard/Analytics Report"]
+  },
+  {
+    "technique": "Sentiment Analysis (reviews/comments)",
+    "slug": "sentiment-analysis-reviewscomments",
+    "existingUsers": "Yes",
+    "process5D": "Deliver",
+    "heartFramework": "Happiness",
+    "metricType": "Quantitative",
+    "techniqueOutcome": "Sentiment score dashboard, Thematic analysis, Customer satisfaction metrics",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "8-16"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "KPI Dashboard/Analytics Report", "Content Strategy"]
+  },
+  {
+    "technique": "User Onboarding Flow Testing",
+    "slug": "user-onboarding-flow-testing",
+    "existingUsers": "Yes",
+    "process5D": "Deliver",
+    "heartFramework": "Adoption",
+    "metricType": "Quantitative",
+    "techniqueOutcome": "Onboarding success metrics, Drop-off analysis, Improvement recommendations report",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "15-25",
+      "designerHours": "12-20"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "UI Design", "Design System"]
+  },
+  {
+    "technique": "Error & Exception Analysis",
+    "slug": "error-exception-analysis",
+    "existingUsers": "Yes",
+    "process5D": "Deliver",
+    "heartFramework": "Task Success",
+    "metricType": "Quantitative",
+    "techniqueOutcome": "Error frequency report, Exception classification, Resolution priority list",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "8-16"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "KPI Dashboard/Analytics Report"]
+  },
+  {
+    "technique": "Microcopy Testing",
+    "slug": "microcopy-testing",
+    "existingUsers": "Yes",
+    "process5D": "Develop",
+    "heartFramework": "Task Success",
+    "metricType": "Qualitative",
+    "techniqueOutcome": "Microcopy effectiveness report, Clarity scoring, Alternative copy suggestions",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "10-15",
+      "designerHours": "8-12"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "UI Design", "Design System", "Content Strategy"]
+  },
+  {
+    "technique": "Touch & Gesture Testing (mobile)",
+    "slug": "touch-gesture-testing-mobile",
+    "existingUsers": "Yes",
+    "process5D": "Develop",
+    "heartFramework": "Task Success",
+    "metricType": "Qualitative",
+    "techniqueOutcome": "Gesture success analysis, Interaction heatmaps, Mobile usability findings",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "8-12",
+      "designerHours": "12-18"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Smartwatch Interface"]
+  },
+  {
+    "technique": "Voice Interaction Prototyping",
+    "slug": "voice-interaction-prototyping",
+    "existingUsers": "No",
+    "process5D": "Design",
+    "heartFramework": "Task Success",
+    "metricType": "Qualitative",
+    "techniqueOutcome": "Voice interaction script, Prototype testing results, Conversation flow diagrams",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "16-24"
+    },
+    "outputTypeCompatibility": ["Voice Interaction", "Mobile Native App", "Smartwatch Interface", "TV or Console Experience"]
+  },
+  {
+    "technique": "Eye Tracking Studies",
+    "slug": "eye-tracking-studies",
+    "existingUsers": "Yes",
+    "process5D": "Develop",
+    "heartFramework": "Task Success",
+    "metricType": "Quantitative",
+    "techniqueOutcome": "Gaze plot diagrams, Attention heatmaps, Fixation duration metrics, Areas of interest analysis",
+    "mvpFeasibility": {
+      "possible": "No",
+      "participants": "15-25",
+      "designerHours": "20-30"
+    },
+    "outputTypeCompatibility": ["Web Responsive App", "Desktop Native App", "UI Design", "Visual Design", "Design System"]
+  },
+  {
+    "technique": "Facial Expression Analysis",
+    "slug": "facial-expression-analysis",
+    "existingUsers": "Yes",
+    "process5D": "Develop",
+    "heartFramework": "Happiness",
+    "metricType": "Quantitative",
+    "techniqueOutcome": "Emotion metrics dashboard, Expression frequency analysis, Emotional response timeline",
+    "mvpFeasibility": {
+      "possible": "No",
+      "participants": "15-25",
+      "designerHours": "20-30"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction"]
+  },
+  {
+    "technique": "Behavioural Analytics (event funnels)",
+    "slug": "behavioural-analytics-event-funnels",
+    "existingUsers": "Yes",
+    "process5D": "Deliver",
+    "heartFramework": "Engagement",
+    "metricType": "Quantitative",
+    "techniqueOutcome": "Funnel conversion reports, Drop-off analysis, Behavioral cohort analysis",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "8-16"
+    },
+    "outputTypeCompatibility": ["Web Responsive App", "Desktop Native App", "Mobile Native App", "KPI Dashboard/Analytics Report"]
+  },
+  {
+    "technique": "Retention Cohort Analysis",
+    "slug": "retention-cohort-analysis",
+    "existingUsers": "Yes",
+    "process5D": "Deliver",
+    "heartFramework": "Retention",
+    "metricType": "Quantitative",
+    "techniqueOutcome": "Cohort retention curves, Lifespan value analysis, Churn prediction models",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "12-20"
+    },
+    "outputTypeCompatibility": ["Web Responsive App", "Desktop Native App", "Mobile Native App", "KPI Dashboard/Analytics Report"]
+  },
+  {
+    "technique": "Usability Heuristic Checklist",
+    "slug": "usability-heuristic-checklist",
+    "existingUsers": "No",
+    "process5D": "Design",
+    "heartFramework": "Task Success",
+    "metricType": "Insight",
+    "techniqueOutcome": "Heuristic evaluation report, Violation severity ratings, Design improvement checklist",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "6-10"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction"]
+  },
+ 
+
+
+
+  
+  {
+    "technique": "Design System Audit",
+    "slug": "design-system-audit",
+    "existingUsers": "No",
+    "process5D": "Design",
+    "heartFramework": "Task Success",
+    "metricType": "Insight",
+    "techniqueOutcome": "Design system health report, Consistency scorecard, Component usage analysis",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "16-24"
+    },
+    "outputTypeCompatibility": ["UI Design", "Visual Design", "Design System"]
+  },
+  {
+    "technique": "Style Guide / Visual Language Exploration",
+    "slug": "style-guide-visual-language-exploration",
+    "existingUsers": "No",
+    "process5D": "Design",
+    "heartFramework": "Adoption",
+    "metricType": "Insight",
+    "techniqueOutcome": "Visual style guide, Design language system, Mood boards, Typography and color palette",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "12-20"
+    },
+    "outputTypeCompatibility": ["UI Design", "Visual Design", "Design System"]
+  },
+  {
+    "technique": "Motion & Interaction Testing",
+    "slug": "motion-interaction-testing",
+    "existingUsers": "Yes",
+    "process5D": "Develop",
+    "heartFramework": "Engagement",
+    "metricType": "Qualitative",
+    "techniqueOutcome": "Motion design review, Interaction feedback report, Performance impact assessment",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "8-12",
+      "designerHours": "12-18"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System"]
+  },
+  {
+    "technique": "Micro-interaction Prototyping",
+    "slug": "micro-interaction-prototyping",
+    "existingUsers": "No",
+    "process5D": "Design",
+    "heartFramework": "Engagement",
+    "metricType": "Insight",
+    "techniqueOutcome": "Interactive micro-animation prototypes, Feedback collection, Implementation specs",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "8-16"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System"]
+  },
+  {
+    "technique": "Visual A/B / Split Visual Tests",
+    "slug": "visual-ab-split-visual-tests",
+    "existingUsers": "Yes",
+    "process5D": "Deliver",
+    "heartFramework": "Engagement",
+    "metricType": "Quantitative",
+    "techniqueOutcome": "Visual preference data, Design performance metrics, Winning variation analysis",
+    "mvpFeasibility": {
+      "possible": "No",
+      "participants": "100+",
+      "designerHours": "20-30"
+    },
+    "outputTypeCompatibility": ["UI Design", "Visual Design", "Motion Design", "Animation", "Design System"]
+  },
+  {
+    "technique": "Content Usability Testing",
+    "slug": "content-usability-testing",
+    "existingUsers": "Yes",
+    "process5D": "Develop",
+    "heartFramework": "Task Success",
+    "metricType": "Qualitative",
+    "techniqueOutcome": "Content clarity assessment, Readability scores, User comprehension report",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "10-15",
+      "designerHours": "12-18"
+    },
+    "outputTypeCompatibility": ["Web Responsive App", "Desktop Native App", "Content Strategy"]
+  },
+  {
+    "technique": "Localization & Internationalization Review",
+    "slug": "localization-internationalization-review",
+    "existingUsers": "No",
+    "process5D": "Develop",
+    "heartFramework": "Adoption",
+    "metricType": "Insight",
+    "techniqueOutcome": "Localization readiness report, Cultural adaptation assessment, Internationalization checklist",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "16-24"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction", "Content Strategy"]
+  },
+  {
+    "technique": "Security & Privacy Usability Review",
+    "slug": "security-privacy-usability-review",
+    "existingUsers": "No",
+    "process5D": "Develop",
+    "heartFramework": "Adoption",
+    "metricType": "Insight",
+    "techniqueOutcome": "Security UX assessment, Privacy pattern analysis, Consent design evaluation",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "N/A",
+      "designerHours": "12-20"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction"]
+  },
+  {
+    "technique": "Stakeholder Alignment Workshops",
+    "slug": "stakeholder-alignment-workshops",
+    "existingUsers": "No",
+    "process5D": "Define",
+    "heartFramework": "Adoption",
+    "metricType": "Insight",
+    "techniqueOutcome": "Workshop outcomes document, Decision log, Project alignment roadmap, Priority consensus",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "3-5",
+      "designerHours": "8-16"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction", "KPI Dashboard/Analytics Report", "Content Strategy"]
+  },
+  {
+    "technique": "Pilot Launch / Beta Testing",
+    "slug": "pilot-launch-beta-testing",
+    "existingUsers": "Yes",
+    "process5D": "Deliver",
+    "heartFramework": "Adoption",
+    "metricType": "Quantitative",
+    "techniqueOutcome": "Beta test report, Early adopter feedback, Bug reports, Launch readiness assessment",
+    "mvpFeasibility": {
+      "possible": "No",
+      "participants": "50-200",
+      "designerHours": "40+"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction", "KPI Dashboard/Analytics Report"]
+  },
+  {
+    "technique": "Guerrilla Testing",
+    "slug": "guerrilla-testing",
+    "existingUsers": "Yes",
+    "process5D": "Develop",
+    "heartFramework": "Task Success",
+    "metricType": "Qualitative",
+    "techniqueOutcome": "Rapid feedback summary, Quick insights report, Annotated design notes",
+    "mvpFeasibility": {
+      "possible": "Yes",
+      "participants": "5-10",
+      "designerHours": "4-8"
+    },
+    "outputTypeCompatibility": ["Mobile Native App", "Web Responsive App", "Desktop Native App", "Smartwatch Interface", "TV or Console Experience", "AR/VR Application", "UI Design", "Visual Design", "Motion Design", "Animation", "Design System", "Voice Interaction"]
   }
-}
+]

@@ -8,7 +8,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { toPng } from 'html-to-image-fix';
 import { saveOrUpdateRemixedTechnique, fetchRemixedTechniqueById, RemixedTechnique, fetchSavedResultById } from '@/lib/supabaseClient';
-import allTechniqueMetadata from '@/data/uxTechniqueDetails.json';
+import techniqueDetails from '@/data/uxTechniqueDetails.json';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
@@ -167,23 +167,57 @@ export default function TechniqueDetailPage() {
       
       setIsLoading(true);
       
-      const techniqueMetadata = allTechniqueMetadata.techniques.find(t => t.id === techniqueSlug);
+    // Debug lines BEFORE the find
+    console.log('All techniques:', techniqueDetails.length);
+    console.log('Looking for slug:', techniqueSlug);
+    console.log('Available slugs:', techniqueDetails.map(t => t.slug));
+    console.log('URL slug param:', techniqueSlug);
+    console.log('First few technique slugs:', techniqueDetails.slice(0, 3).map(t => t.slug));
+    console.log('=== DEBUG TECHNIQUE LOOKUP ===');
+    console.log('techniqueSlug:', techniqueSlug);
+    console.log('techniqueSlug type:', typeof techniqueSlug);
+    console.log('techniqueSlug length:', techniqueSlug.length);
+    console.log('First technique in array:', techniqueDetails[0]);
+    console.log('First technique slug:', techniqueDetails[0]?.slug);
+    console.log('Exact comparison:', techniqueDetails[0]?.slug === techniqueSlug);
+    
+    // Then your existing find
+    const techniqueMetadata = techniqueDetails.find(t => 
+  t.slug?.toLowerCase() === techniqueSlug?.toLowerCase()
+);
       
       if (!techniqueMetadata) {
-        toast({ title: 'Error: Technique Not Found', variant: 'destructive' });
+        toast({ title: 'Error: Technique could not be found', variant: 'destructive' });
         router.push('/dashboard');
         return;
       }
-      console.debug(`[DEBUG] 2. Matched metadata from JSON: ${techniqueMetadata.label}`);
+      console.debug(`[DEBUG] 2. Matched metadata from JSON: ${techniqueMetadata.technique}`);
 
       try {
-        const aiGeneratedDetails = await getTechniqueDetails({ techniqueName: techniqueMetadata.label });
+        if (!techniqueMetadata) {
+          toast({ title: 'Error: Technique could not be found', variant: 'destructive' });
+          router.push('/dashboard');
+          return;
+        }
+        // Before the API call, add:
+        console.log('Sending to API:', { techniqueName: techniqueMetadata.technique });
+        const response = await fetch('/api/technique', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ techniqueName: techniqueMetadata.technique }) // Use .technique
+        });
+
+if (!response.ok) {
+  throw new Error(`API error: ${response.status}`);
+}
+
+const aiGeneratedDetails = await response.json();
         console.debug("[DEBUG] 3. AI flow returned data.", Object.keys(aiGeneratedDetails));
         
         const fullDetails = {
           ...aiGeneratedDetails,
-          name: techniqueMetadata.label,
-          slug: techniqueMetadata.id
+          name: techniqueMetadata.technique,
+          slug: techniqueMetadata.slug
         };
         
         setDetails(fullDetails);
@@ -205,7 +239,7 @@ export default function TechniqueDetailPage() {
              if (formData.teamSize && !teamSizeOptions.includes(formData.teamSize)) {
                 setShowCustomTeamSize(true);
             }
-            console.debug("[DEBUG] 5b. Successfully reset form with user's saved data.");
+            console.debug("[DEBUG] 5b. Successfully reset form with user's saved data. ");
           }
         } else {
             console.debug(`[DEBUG] 5a. No remix ID, setting default form values from AI content.`);
@@ -224,8 +258,8 @@ export default function TechniqueDetailPage() {
                 technique_name: fullDetails.name,
                 project_id: fromProjectId,
                 overview: fullDetails.overview || '',
-                prerequisites: (fullDetails.prerequisites || []).map((p, i) => ({ id: `prereq-${i}`, text: p, checked: false })),
-                executionSteps: (fullDetails.executionSteps || []).map(s => ({ id: `step-${s.step}`, text: `${s.title}: ${s.description}`, checked: false })),
+                prerequisites: (fullDetails.prerequisites || []).map((p: string, i: number) => ({ id: `prereq-${i}`, text: p, checked: false })),
+                executionSteps: (fullDetails.executionSteps || []).map((s: { step: number; title: string; description: string }) => ({ id: `step-${s.step}`, text: `${s.title}: ${s.description}`, checked: false })),
                 date: new Date(),
                 duration: '',
                 teamSize: '',
@@ -384,12 +418,16 @@ export default function TechniqueDetailPage() {
   const renderReadOnlyView = () => {
     console.debug(`[DEBUG] renderReadOnlyView called. \`details\` is ${details ? 'populated' : 'null'}.`);
     if (!details) return <TechniqueDetailsSkeleton />; // Fallback just in case
+    console.log('Details object:', details);
+    console.log('Technique property:', details.name);
     
     return (
     <div className="space-y-8" ref={shareableContentRef}>
         <Card className="overflow-hidden">
             <CardHeader>
-                <CardTitle className="text-3xl font-bold">{details.name}</CardTitle>
+                <CardTitle className="text-3xl font-bold">
+  {techniqueSlug ? techniqueDetails.find(t => t.slug === techniqueSlug)?.technique : 'Loading...'}
+</CardTitle>
                 {details.bestFor && details.bestFor.length > 0 && (
                     <CardDescription className="flex flex-wrap gap-2 pt-2">
                         {details.bestFor.slice(0, 3).map(t => <Badge key={t} variant="secondary">{t}</Badge>)}
@@ -570,7 +608,7 @@ export default function TechniqueDetailPage() {
     return (
       <Card>
         <CardHeader className="flex flex-row items-center justify-between min-h-[64px] overflow-hidden">
-          <CardTitle className="text-2xl">{title}</CardTitle>
+          <CardTitle className="text-3xl font-bold">{techniqueDetails.find(t => t.slug === techniqueSlug)?.technique}</CardTitle>
           <div className="relative h-9 min-w-[220px]">
               <div className={cn("absolute inset-0 transition-opacity duration-200 flex items-center justify-end", !showActions ? "opacity-100" : "opacity-0 pointer-events-none")}>
                   {AddButton}
